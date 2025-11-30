@@ -45,7 +45,7 @@ const questionnaire = {
         question: 'the sun is shinning and you are here',
         type: 'radio',
         options: [
-            { value: 'yes', label: 'yes', next: 'poem-nature' }
+            { value: 'i-am', label: 'i am', next: 'poem-nature' }
         ]
     },
     'never-a-chance': {
