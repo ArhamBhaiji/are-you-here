@@ -125,7 +125,7 @@ const questionnaire = {
     },
     'so-much-room': {
         question: 'there must be so much room in there',
-        type: 'checkbox',
+        type: 'radio',
         options: [
             { value: 'yes', label: 'yes', next: 'poem-love' },
             { value: 'and_yes', label: 'and yes', next: 'poem-love-2' }
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 function showQuestion(questionKey) {
     if (!questionKey || !questionnaire[questionKey]) return;
-    
+
     const questionId = `question-${questionKey}`;
     cleanupUntouchedQuestions();
 
@@ -187,16 +187,41 @@ function showQuestion(questionKey) {
         removeElementFromDOM(existingQuestion);
     }
 
-    // Create new question
     currentQuestion = questionKey;
-    const questionBlock = createQuestionBlock(questionKey, questionnaire[questionKey]);
+    const isPoem = questionKey.startsWith('poem-');
 
+    // Create new question
+    if (!isPoem) {
+        const questionBlock = createQuestionBlock(questionKey, questionnaire[questionKey]);
+
+        const container = document.querySelector('.container');
+        container.appendChild(questionBlock);
+
+        setTimeout(() => {
+            questionBlock.style.opacity = '1';
+        }, 10);
+    } else {
+        showPoem(questionKey);
+    }
+}
+
+function showPoem(questionKey) {
     const container = document.querySelector('.container');
-    container.appendChild(questionBlock);
 
-    setTimeout(() => {
-        questionBlock.style.opacity = '1';
-    }, 10);
+    container.innerHTML = '';
+
+    const questionData = questionnaire[questionKey];
+    if (!questionData) return;
+
+    const poemContainer = document.createElement('div');
+    poemContainer.id = `question-${questionKey}`;
+    poemContainer.className = 'question-block poem';
+
+    const title = document.createElement('h2');
+    title.innerHTML = questionData.question;
+    poemContainer.appendChild(title);
+
+    container.appendChild(poemContainer);
 }
 
 // Create new a question block dynamically
@@ -261,7 +286,7 @@ function cleanupUntouchedQuestions() {
     const existingBlocks = document.querySelectorAll('[id^="question-"]');
     existingBlocks.forEach(block => {
         const questionKey = block.id.replace('question-', '');
-        
+
         if (!interactedQuestions.has(questionKey)) {
             removeElementFromDOM(block);
         }
