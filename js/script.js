@@ -29,7 +29,7 @@ const questionnaire = {
         type: 'radio',
         options: [
             { value: 'something', label: 'something', next: 'choose-something' },
-            { value: 'everthing', label: 'everthing', next: 'where-going' }
+            { value: 'everything', label: 'everything', next: 'where-going' }
         ]
     },
     'choose-something': {
@@ -42,7 +42,7 @@ const questionnaire = {
         ]
     },
     'it-will-be-okay': {
-        question: 'the sun is shinning and you are here',
+        question: 'the sun is shining and you are here',
         type: 'radio',
         options: [
             { value: 'i-am', label: 'i am', next: 'poem-nature' }
